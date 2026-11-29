@@ -54,6 +54,8 @@ The purpose of our project is to build a system that lets users keep track of ex
 1. Start the backend (steps above) and leave it running.
 2. In `mobile/`, run `npm install`, then `npx expo start`, and scan the QR code with the Expo Go app.
 
+To load sample data for a demo, start the backend, then run `powershell -ExecutionPolicy Bypass -File .\demo.ps1` from `backend/` in a second terminal. This is only works on Windows.
+
 ## Current Functionality
 
 **Add Food (US1):** The app's home screen has a floating action button in the bottom right-hand corner labeled "+ Add Food" that when pressed, displays the "Add Food" form. This form has input fields for the new food item's name, options for food type, options for storage location, and a calendar input for the expiration date. Once all fields are filled, the user can confirm by pressing the "Confirm" button or press the "Cancel" button to go back. If the user doesn't fill out all the fields, or filled a field incorrectly, the form highlights those fields with a red outline and displays a message underneath the field.
