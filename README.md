@@ -4,7 +4,6 @@
 
 - Sydney Wyman
 - Caleb Sarmiento
-- Layne Krantosky
 - Farouk Boudjemaa
 
 ## Project Purpose
