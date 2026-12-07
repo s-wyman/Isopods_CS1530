@@ -5,7 +5,6 @@ import java.time.LocalDate;
 /**
  * How close a food item is to its expiration date, as shown in the inventory list.
  */
-
 public enum ExpirationStatus {
 
     FRESH,
@@ -15,10 +14,9 @@ public enum ExpirationStatus {
     private static final int EXPIRING_SOON_DAYS = 3;
 
     /**
-     * Returns EXPIRED after the expiration date, EXPIRING_SOON from three days before
+     * @return EXPIRED after the expiration date, EXPIRING_SOON from three days before
      * through the expiration date itself, and FRESH otherwise.
      */
-
     public static ExpirationStatus of(LocalDate expirationDate, LocalDate today) {
 
         if (today.isAfter(expirationDate))
@@ -27,7 +25,7 @@ public enum ExpirationStatus {
             return EXPIRING_SOON;
 
         return FRESH;
-        
+
     }
 
 }

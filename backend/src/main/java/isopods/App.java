@@ -53,15 +53,14 @@ public class App {
 
             config.routes.post("/api/items", ctx -> {
 
-                AddFoodItemRequest request =
-                        ctx.bodyAsClass(AddFoodItemRequest.class);
+                AddFoodItemRequest request = ctx.bodyAsClass(AddFoodItemRequest.class);
 
                 if (request.name() == null || request.name().isBlank()
-                        || request.foodType() == null || request.foodType().isBlank()
-                        || request.storageLocation() == null
-                        || request.storageLocation().isBlank()
-                        || request.expirationDate() == null
-                        || request.expirationDate().isBlank()) {
+                    || request.foodType() == null || request.foodType().isBlank()
+                    || request.storageLocation() == null
+                    || request.storageLocation().isBlank()
+                    || request.expirationDate() == null
+                    || request.expirationDate().isBlank()) {
 
                     ctx.status(400).json(
                         Map.of("error", "All fields are required.")
@@ -71,41 +70,36 @@ public class App {
                 }
 
                 try {
-
-                    LocalDate expirationDate =
-                            LocalDate.parse(request.expirationDate());
-
+                    LocalDate expirationDate = LocalDate.parse(request.expirationDate());
                     adder.addItem(
-                            request.name().trim(),
-                            request.foodType().trim(),
-                            request.storageLocation().trim(),
-                            expirationDate
+                        request.name().trim(),
+                        request.foodType().trim(),
+                        request.storageLocation().trim(),
+                        expirationDate
                     );
-
                     ctx.status(201).json(
                         Map.of("message", "Food item created.")
                     );
-
                 } catch (DateTimeException e) {
-
                     ctx.status(400).json(
                         Map.of("error", "Invalid expiration date.")
                     );
-
                 }
 
             });
         }).start(port);
 
-        System.out.println(
-                "Commands: add <name> <food type> <storage location> <expiration year> <expiration month> <expiration day> <path to image (this is optional)>, view");
+        System.out.println("Commands: add <name> <food type> <storage location> <expiration year> <expiration month> <expiration day> <path to image (this is optional)>, view");
 
         while (in.hasNextLine()) {
             String[] words = in.nextLine().trim().toLowerCase().split("\\s+");
             if (words[0].equals("add") && (words.length == 7 || words.length == 8)) {
                 try {
-                    date = LocalDate.of(Integer.parseInt(words[4]), Integer.parseInt(words[5]),
-                            Integer.parseInt(words[6]));
+                    date = LocalDate.of(
+                        Integer.parseInt(words[4]),
+                        Integer.parseInt(words[5]),
+                        Integer.parseInt(words[6])
+                    );
                 } catch (DateTimeException e) {
                     System.out.println(e);
                     continue;
@@ -145,11 +139,9 @@ public class App {
      * The JSON body of a request to change a food item's expiration date, such as
      * {"expirationDate": "2026-12-01"}.
      */
-
     public record ExpirationDateUpdate(String expirationDate) {}
 
     private static LocalDate parseExpirationDate(String value) {
-        
         if (value == null)
             throw new BadRequestResponse("expirationDate is required, such as 2026-12-01");
         
@@ -158,7 +150,6 @@ public class App {
         } catch (DateTimeParseException e) {
             throw new BadRequestResponse("expirationDate must be a date such as 2026-12-01");
         }
-        
     }
 
 }
