@@ -26,7 +26,7 @@ const EXPIRATION_STATUSES: Record<ExpirationStatus, StatusDisplay> = {
 };
 
 export default function FoodItemRow({ item, onPress }: { item: FoodItemSummary; onPress: () => void }) {
-  
+
   const { label, icon, color, background } = EXPIRATION_STATUSES[item.status];
 
   return (
@@ -62,7 +62,7 @@ export default function FoodItemRow({ item, onPress }: { item: FoodItemSummary; 
 
 }
 
-const styles = StyleSheet.create({ 
+const styles = StyleSheet.create({
 
   row: {
     flexDirection: "row",
@@ -71,12 +71,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#D1D5DB" 
-  }, 
+    borderBottomColor: "#D1D5DB"
+  },
 
   rowPressed: {
-    backgroundColor: "#F9FAFB" 
-  }, 
+    backgroundColor: "#F9FAFB"
+  },
 
   imagePlaceholder: {
     width: 56,
@@ -84,29 +84,29 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#F3F4F6",
     alignItems: "center",
-    justifyContent: "center" 
-  }, 
+    justifyContent: "center"
+  },
 
   details: {
     flex: 1,
-    gap: 2 
-  }, 
+    gap: 2
+  },
 
   name: {
     fontSize: 17,
     fontWeight: "600",
-    textTransform: "capitalize" 
+    textTransform: "capitalize"
   },
 
   meta: {
     fontSize: 14,
     color: "#4B5563",
-    textTransform: "capitalize" 
+    textTransform: "capitalize"
   },
 
   expiration: {
     alignItems: "flex-end",
-    gap: 4 
+    gap: 4
   },
 
   badge: {
@@ -115,16 +115,16 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 999 
+    borderRadius: 999
   },
 
   label: {
     fontSize: 13,
-    fontWeight: "600" 
-  }, 
+    fontWeight: "600"
+  },
 
-  date: { 
-    fontSize: 13, 
-    color: "#4B5563" 
-  } 
+  date: {
+    fontSize: 13,
+    color: "#4B5563"
+  }
 });

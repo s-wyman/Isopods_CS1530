@@ -17,7 +17,6 @@ import isopods.model.FoodItem;
  * Checks that a newly added food item gets the correct expiration status 
  * from its expiration date.
  */
-
 class FoodItemAdderTest {
 
     private final FoodItemAdder adder = new FoodItemAdder(new FoodInventoryDatabase());
@@ -25,7 +24,6 @@ class FoodItemAdderTest {
     /**
      * An expiration date that already passed marks the item as expired.
      */
-
     @Test
     void itemPastExpirationDateIsExpired() {
         FoodItem item = adder.addItem("Milk", "Dairy", "Fridge", LocalDate.now().minusDays(1));
@@ -35,7 +33,6 @@ class FoodItemAdderTest {
     /**
      * An expiration date still in the future keeps the item fresh.
      */
-
     @Test
     void itemBeforeExpirationDateIsNotExpired() {
         FoodItem item = adder.addItem("Milk", "Dairy", "Fridge", LocalDate.now().plusDays(1));

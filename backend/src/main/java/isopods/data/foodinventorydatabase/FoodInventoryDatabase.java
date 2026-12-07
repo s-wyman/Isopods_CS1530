@@ -10,7 +10,6 @@ import isopods.model.FoodItem;
  * Stores food items in memory until the PostgreSQL database is set up.
  * Safe to use from the console and the web server at the same time.
  */
-
 public class FoodInventoryDatabase {
 
     private final List<FoodItem> items = new CopyOnWriteArrayList<>();

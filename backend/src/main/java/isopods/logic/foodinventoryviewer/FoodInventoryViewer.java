@@ -14,7 +14,6 @@ import isopods.model.FoodItem;
 /**
  * Builds the food inventory list that the mobile app displays.
  */
-
 public class FoodInventoryViewer {
 
     private static final Comparator<FoodItem> BY_EXPIRATION_DATE = Comparator.comparing(FoodItem::getExpirationDate);
@@ -26,18 +25,16 @@ public class FoodInventoryViewer {
     }
 
     /**
-     * Returns every saved food item with its expiration status as of today.
+     * @return Every saved food item with its expiration status as of today.
      */
-        
     public List<FoodItemSummary> getAllItems() {
         return getItems(Set.of(), SortOrder.NONE);
     }
 
     /**
-     * Returns the items of the given food types, or every item when none are given, in the
+     * @return The items of the given food types, or every item when none are given, in the
      * given order. Sorting only changes the returned list, never the stored inventory.
      */
-
     public List<FoodItemSummary> getItems(Set<String> foodTypes, SortOrder sort) {
         
         Stream<FoodItem> items = database.getAllItems()
@@ -55,10 +52,8 @@ public class FoodInventoryViewer {
     }
 
     /**
-     * Converts a stored food item into the row the mobile app displays, with its expiration
-     * status as of today.
+     * @return A food summary that converts a stored food item into a row that the mobile app displays, with its current expiration status.
      */
-
     public FoodItemSummary summarize(FoodItem item) {
         return new FoodItemSummary(
             item.getId(),
@@ -71,7 +66,6 @@ public class FoodInventoryViewer {
     }
 
     public static Set<String> parseFilter(String param) {
-
         if (param == null || param.isBlank())
             return Set.of();
 
